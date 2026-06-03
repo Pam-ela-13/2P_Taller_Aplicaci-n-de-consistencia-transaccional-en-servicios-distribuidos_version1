@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(183, 28, 28, 0.18), transparent 28%),
+    linear-gradient(135deg, #062d1f 0%, #0f5132 45%, #163b26 100%);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}

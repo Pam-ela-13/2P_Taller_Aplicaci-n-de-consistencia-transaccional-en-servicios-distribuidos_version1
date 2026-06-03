@@ -1,0 +1,30 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --verde-oscuro: #062d1f;
+  --verde-espe: #0f5132;
+  --verde-medio: #1f7a4d;
+  --verde-suave: #e8f3ec;
+  --rojo-espe: #b71c1c;
+  --rojo-vivo: #d32f2f;
+  --crema: #f7f4ea;
+  --texto: #17231d;
+  --sombra: rgba(6, 45, 31, 0.22);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(183, 28, 28, 0.18), transparent 28%),
+    linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-espe) 45%, #163b26 100%);
+  min-height: 100vh;
+  color: var(--texto);
+}
+
+#root {
+  min-height: 100vh;
+}

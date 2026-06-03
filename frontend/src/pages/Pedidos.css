@@ -1,0 +1,159 @@
+.pedidos-container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.pedidos-section {
+  background: var(--crema);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 28px var(--sombra);
+  border-top: 5px solid var(--verde-espe);
+}
+
+.pedidos-section h2 {
+  color: var(--verde-oscuro);
+  margin-bottom: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.empty-state a {
+  color: var(--rojo-espe);
+  text-decoration: none;
+}
+
+.pedidos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.pedido-card {
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s;
+}
+
+.pedido-card:hover {
+  border-color: var(--rojo-espe);
+  box-shadow: 0 8px 20px rgba(15, 81, 50, 0.28);
+}
+
+.pedido-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 10px;
+}
+
+.pedido-id {
+  font-weight: bold;
+  color: var(--verde-espe);
+  font-size: 18px;
+}
+
+.pedido-cliente {
+  color: var(--rojo-espe);
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.pedido-estado {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.estado-pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.estado-preparando {
+  background: #dff2e6;
+  color: var(--verde-espe);
+}
+
+.estado-listo {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.estado-entregado {
+  background: #fee2e2;
+  color: var(--rojo-espe);
+}
+
+.pedido-info {
+  margin-bottom: 15px;
+}
+
+.pedido-info p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.pedido-info strong {
+  color: #333;
+}
+
+.pedido-detalles {
+  background: #f9fafb;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+.pedido-total {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--rojo-espe);
+  text-align: right;
+  margin-top: 15px;
+}
+
+.hilo-info {
+  background: var(--verde-suave);
+  border-left: 4px solid var(--rojo-espe);
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--verde-oscuro);
+  margin-top: 10px;
+}
+
+.btn-entregado {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--rojo-espe), var(--rojo-vivo));
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.btn-entregado:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}

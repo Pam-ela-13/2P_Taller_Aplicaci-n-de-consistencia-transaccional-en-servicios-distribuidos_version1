@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Pedidos - Bar Distribuido</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .navbar {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .navbar h1 {
+            color: #667eea;
+        }
+        .navbar-links a {
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .pedidos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .pedido-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        .pedido-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        .pedido-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+        .pedido-id {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 18px;
+        }
+        .pedido-estado {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .estado-pendiente {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .estado-preparando {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .estado-listo {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .estado-entregado {
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+        .pedido-info {
+            margin-bottom: 15px;
+        }
+        .pedido-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .pedido-info strong {
+            color: #333;
+        }
+        .pedido-detalles {
+            background: #f9fafb;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+        .pedido-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+            text-align: right;
+            margin-top: 15px;
+        }
+        .hilo-info {
+            background: #f0f9ff;
+            border-left: 4px solid #667eea;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #0c4a6e;
+            margin-top: 10px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        .empty-state p {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .empty-state a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>📦 Mis Pedidos</h1>
+        <div class="navbar-links">
+            <a href="/">🏠 Inicio</a>
+            <a href="/chat">💬 Chat</a>
+            <a href="/logout">🚪 Salir</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="section">
+            <h2>📋 Historial de Pedidos</h2>
+            
+            <div th:if="${#lists.isEmpty(pedidos)}" class="empty-state">
+                <p>📭 No tienes pedidos aún</p>
+                <a href="/">Ir al menú y crear un pedido</a>
+            </div>
+            
+            <div class="pedidos-grid" th:unless="${#lists.isEmpty(pedidos)}">
+                <div class="pedido-card" th:each="pedido : ${pedidos}">
+                    <div class="pedido-header">
+                        <div class="pedido-id">Pedido #<span th:text="${pedido.id}"></span></div>
+                        <div class="pedido-estado" th:classappend="${'estado-' + pedido.estado.toString().toLowerCase()}" th:text="${pedido.estado}"></div>
+                    </div>
+                    
+                    <div class="pedido-info">
+                        <p>📅 <strong th:text="${#dates.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></strong></p>
+                        <p>👤 <strong th:text="${pedido.usuario.nombre}"></strong></p>
+                    </div>
+                    
+                    <div class="pedido-detalles">
+                        <strong>Productos:</strong>
+                        <div th:each="detalle : ${pedido.detalles}" style="padding: 5px 0;">
+                            • <span th:text="${detalle}"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="pedido-total">
+                        $<span th:text="${#numbers.formatDecimal(pedido.total, 1, 2)}"></span>
+                    </div>
+                    
+                    <div class="hilo-info" th:if="${pedido.numeroHilo}">
+                        🧵 Procesado por: <strong th:text="${pedido.numeroHilo}"></strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>ℹ️ Información</h2>
+            <p>
+                <strong>Estados del pedido:</strong><br>
+                🟡 <span class="pedido-estado estado-pendiente">Pendiente</span> - Tu pedido ha sido registrado<br>
+                🔵 <span class="pedido-estado estado-preparando">Preparando</span> - El bar está preparando tu pedido<br>
+                🟢 <span class="pedido-estado estado-listo">Listo</span> - Tu pedido está listo para recoger<br>
+                🟣 <span class="pedido-estado estado-entregado">Entregado</span> - Pedido completado
+            </p>
+        </div>
+    </div>
+</body>
+</html>
